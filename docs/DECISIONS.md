@@ -466,3 +466,11 @@
 - 测试：E2E 机器人昵称夹具改为 `支付助手` / `E2E 助手`；异常事件拉群用例的反向断言从「英文名不含」扩成「中英文名都不含」（源码里用 `\u9489\u9489` 转义写，避免仓库里再出现该字样）。
 - 验证：`npm test` 73/73（API 46 + E2E 27，168.8s）；live 走查（ego）：访客页标题 `Acme Pay · 研发助手`、后台机器人页 `群聊端启用` + 昵称「研发助手」、会话助手页 `群聊会话展示名称` + 选项「按用户名称 / 按群名称」、第三方应用「群聊工作台」、知识库页「助手回答时优先检索这里的内容」；`PUT /api/admin/console` 写 `groupNameMode` 落库并在 `GET` 回读一致，库内无任何 `ding*` 键。演示服务按 PID 重启（停 21720 → 10812 → 现 47100）。
 - 全仓复查：旧助手名、第三方 IM 名、其知识库产品名、原系统名与厂商缩写，以及 `ding*` / 旧知识库平台前缀的键名，在源码、页面、文档、数据文件中零命中（仅测试断言里以转义形式保留负向检查）。
+
+## D61 发布到 GitHub（2026-12-13）
+
+- 仓库：`git@github.com:Lucien-JX/linkdesk-demo.git`（**私有**），首提交 `788ae29` 落在 `main`；演示服务的 `data/`、日志、改名前的旧截图（`docs/screenshots/`）与 `node_modules/` 均不入库。
+- 首次启动由 `loadDb()` 自动生成种子库，仓库里只保留源码/页面/文档/测试；README 补了「`data/` 自动生成、不入库」的说明。
+- 发布前清理：README/DECISIONS 里的本机绝对路径与下载目录改为中性描述，`start.bat` 的便携 Node 路径改成「存在才用」，避免泄露本机环境且换机可跑。
+- 操作路径：本机已有 ed25519 密钥，用户把公钥加到 GitHub 后，用 ego（用户已登录的窗口）建仓库；新版 GitHub 建库页默认 Public，通过设置页 Danger Zone → Change visibility → 三连确认（「I want to make…」→「I have read and understand…」→「Make this repository private」）切为私有。期间国际线路偶发 `ERR_CONNECTION_CLOSED`，对话框点击无响应时重试即可。
+- 提交署名用一次性 `-c user.name/-c user.email`（`Lucien-JX` + `users.noreply.github.com`），没有改动全局 git 配置。
