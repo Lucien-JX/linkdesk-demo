@@ -469,7 +469,7 @@
 
 ## D61 发布到 GitHub（2026-12-13）
 
-- 仓库：`git@github.com:Lucien-JX/linkdesk-demo.git`（**私有**），首提交 `788ae29` 落在 `main`；演示服务的 `data/`、日志、改名前的旧截图（`docs/screenshots/`）与 `node_modules/` 均不入库。
+- 仓库：`git@github.com:Lucien-JX/linkdesk-demo.git`（**2026-12-13 按用户要求已改为公开**，交付公司部署用），首提交 `788ae29` 落在 `main`；演示服务的 `data/`、日志、改名前的旧截图（`docs/screenshots/`）与 `node_modules/` 均不入库。
 - 首次启动由 `loadDb()` 自动生成种子库，仓库里只保留源码/页面/文档/测试；README 补了「`data/` 自动生成、不入库」的说明。
 - 发布前清理：README/DECISIONS 里的本机绝对路径与下载目录改为中性描述，`start.bat` 的便携 Node 路径改成「存在才用」，避免泄露本机环境且换机可跑。
 - 操作路径：本机已有 ed25519 密钥，用户把公钥加到 GitHub 后，用 ego（用户已登录的窗口）建仓库；新版 GitHub 建库页默认 Public，通过设置页 Danger Zone → Change visibility → 三连确认（「I want to make…」→「I have read and understand…」→「Make this repository private」）切为私有。期间国际线路偶发 `ERR_CONNECTION_CLOSED`，对话框点击无响应时重试即可。
