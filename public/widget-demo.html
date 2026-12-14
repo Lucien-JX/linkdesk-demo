@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nimbus 工作台 · 嵌入式答疑演示</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: #f5f7fb; color: #1f2937;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    .host-top {
+      display: flex; align-items: center; gap: 12px;
+      height: 58px; padding: 0 22px; background: #fff;
+      border-bottom: 1px solid #e8ecf3;
+    }
+    .host-logo {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: linear-gradient(140deg, #4b5563, #111827);
+      color: #fff; font-weight: 800; font-size: 13px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .host-name { font-weight: 750; font-size: 15px; letter-spacing: -.01em; }
+    .host-env {
+      font-size: 10.5px; color: #64748b; border: 1px solid #e2e8f0;
+      border-radius: 999px; padding: 2px 8px;
+    }
+    .host-nav { margin-left: 26px; display: flex; gap: 20px; font-size: 13px; color: #5b6573; }
+    .host-nav a { color: inherit; text-decoration: none; padding: 4px 0; }
+    .host-nav a.on { color: #111827; font-weight: 700; border-bottom: 2px solid #111827; }
+    .host-user { margin-left: auto; display: flex; align-items: center; gap: 9px; font-size: 12px; color: #475569; }
+    .host-avatar {
+      width: 28px; height: 28px; border-radius: 50%; background: #e2e8f0;
+      color: #334155; font-size: 11px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .host-wrap { max-width: 1080px; margin: 0 auto; padding: 26px 22px 120px; }
+    .host-title { font-size: 22px; font-weight: 800; letter-spacing: -.02em; margin: 0; }
+    .host-sub { color: #64748b; font-size: 12.5px; margin: 6px 0 20px; }
+    .host-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .host-card {
+      background: #fff; border: 1px solid #e8ecf3; border-radius: 14px;
+      padding: 15px 16px; box-shadow: 0 1px 2px rgba(15, 23, 42, .03);
+    }
+    .host-card-k { font-size: 11px; color: #7c899b; }
+    .host-card-v { font-size: 24px; font-weight: 800; margin-top: 6px; letter-spacing: -.02em; }
+    .host-card-d { font-size: 11px; color: #8a96a8; margin-top: 4px; }
+    .host-panel {
+      margin-top: 18px; background: #fff; border: 1px solid #e8ecf3;
+      border-radius: 14px; padding: 16px 18px;
+    }
+    .host-panel h3 { margin: 0 0 12px; font-size: 14px; font-weight: 750; }
+    .host-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 2px; border-top: 1px solid #f0f3f8; font-size: 12.5px; color: #475569;
+    }
+    .host-row b { color: #1f2937; font-weight: 700; min-width: 130px; }
+    .host-tag {
+      margin-left: auto; font-size: 10.5px; border-radius: 999px;
+      padding: 2px 9px; background: #eff6ff; color: #2563eb;
+    }
+    .host-note {
+      margin-top: 18px; font-size: 11px; color: #94a3b8;
+      border: 1px dashed #dbe2ec; border-radius: 12px; padding: 12px 14px;
+    }
+
+    /* 右下角答疑按钮与面板 */
+    .orb-fab {
+      position: fixed; right: 24px; bottom: 24px; z-index: 60;
+      width: 58px; height: 58px; border-radius: 50%; border: 0;
+      background: linear-gradient(145deg, #3b82f6, #2563eb);
+      color: #fff; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, .38), 0 2px 6px rgba(37, 99, 235, .25);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    .orb-fab:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 16px 36px rgba(37, 99, 235, .45); }
+    .orb-fab::after {
+      content: "研发答疑"; position: absolute; right: 70px; top: 50%;
+      transform: translateY(-50%) translateX(6px); opacity: 0; pointer-events: none;
+      white-space: nowrap; background: #111827; color: #fff;
+      font-size: 11px; padding: 6px 10px; border-radius: 8px;
+      transition: opacity .15s ease, transform .15s ease;
+    }
+    .orb-fab:hover::after { opacity: 1; transform: translateY(-50%) translateX(0); }
+    .orb-fab .ico-open, .orb-fab .ico-close { display: flex; transition: opacity .15s ease, transform .15s ease; }
+    .orb-fab .ico-close { position: absolute; opacity: 0; transform: rotate(-45deg) scale(.6); }
+    .orb-fab.is-open .ico-open { opacity: 0; transform: rotate(45deg) scale(.6); }
+    .orb-fab.is-open .ico-close { opacity: 1; transform: none; }
+
+    .orb-panel {
+      position: fixed; right: 24px; bottom: 94px; z-index: 59;
+      width: 408px; height: min(720px, calc(100vh - 168px));
+      background: #fff; border-radius: 18px; overflow: hidden;
+      border: 1px solid #dde5f0;
+      box-shadow: 0 24px 70px rgba(15, 23, 42, .26), 0 4px 14px rgba(15, 23, 42, .1);
+      display: flex; flex-direction: column;
+      transform: translateY(14px) scale(.97); opacity: 0; pointer-events: none;
+      transform-origin: 100% 100%;
+      transition: transform .2s ease, opacity .2s ease;
+    }
+    .orb-panel.open { transform: none; opacity: 1; pointer-events: auto; }
+    .orb-head {
+      flex: none; height: 48px; display: flex; align-items: center; gap: 9px;
+      padding: 0 10px 0 14px; background: #fff; border-bottom: 1px solid #eef2f8;
+    }
+    .orb-head-dot {
+      width: 26px; height: 26px; border-radius: 8px; flex: none;
+      background: linear-gradient(145deg, #3b82f6, #2563eb); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .orb-head-t { font-size: 12.5px; font-weight: 750; color: #1f2937; line-height: 1.2; }
+    .orb-head-s { font-size: 10px; color: #8a96a8; }
+    .orb-head-btns { margin-left: auto; display: flex; gap: 4px; }
+    .orb-ico {
+      width: 30px; height: 30px; border-radius: 8px; border: 0; background: transparent;
+      color: #64748b; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .orb-ico:hover { background: #f1f5fb; color: #1f2937; }
+    .orb-frame { flex: 1; width: 100%; border: 0; background: #fff; }
+    .orb-back {
+      display: none; position: fixed; inset: 0; z-index: 58;
+      background: rgba(15, 23, 42, .32); backdrop-filter: blur(2px);
+    }
+    .orb-back.show { display: block; }
+
+    @media (max-width: 720px) {
+      .host-nav, .host-user { display: none; }
+      .host-cards { grid-template-columns: repeat(2, 1fr); }
+      .orb-fab { right: 16px; bottom: 16px; width: 54px; height: 54px; }
+      .orb-fab::after { display: none; }
+      .orb-panel {
+        right: 0; left: 0; bottom: 0; width: 100%;
+        height: min(88vh, 780px); border-radius: 18px 18px 0 0;
+        transform: translateY(24px); transform-origin: 50% 100%;
+      }
+      .orb-fab.is-open { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="host-top">
+    <div class="host-logo">N</div>
+    <span class="host-name">Nimbus 工作台</span>
+    <span class="host-env">演示环境</span>
+    <nav class="host-nav">
+      <a class="on" href="#">概览</a>
+      <a href="#">实例</a>
+      <a href="#">发布</a>
+      <a href="#">监控</a>
+    </nav>
+    <span class="host-user"><span class="host-avatar">林</span>演示账号</span>
+  </header>
+
+  <main class="host-wrap">
+    <h1 class="host-title">运行概览</h1>
+    <p class="host-sub">虚构产品页面，用于演示右下角嵌入式答疑组件；所有数据均为演示数据。</p>
+    <section class="host-cards">
+      <div class="host-card"><div class="host-card-k">实例总数</div><div class="host-card-v">128</div><div class="host-card-d">较昨日 +4</div></div>
+      <div class="host-card"><div class="host-card-k">今日调用</div><div class="host-card-v">4.2M</div><div class="host-card-d">成功率 99.3%</div></div>
+      <div class="host-card"><div class="host-card-k">待处理告警</div><div class="host-card-v">3</div><div class="host-card-d">1 条高优先级</div></div>
+      <div class="host-card"><div class="host-card-k">运行中任务</div><div class="host-card-v">17</div><div class="host-card-d">平均耗时 42s</div></div>
+    </section>
+
+    <section class="host-panel">
+      <h3>最近发布</h3>
+      <div class="host-row"><b>orb-core</b><span>v2.14.2 · 灰度 10%</span><span class="host-tag">进行中</span></div>
+      <div class="host-row"><b>orb-gateway</b><span>v1.9.7 · 全量</span><span class="host-tag">成功</span></div>
+      <div class="host-row"><b>orb-insight</b><span>v0.8.3 · 待审批</span><span class="host-tag">排队</span></div>
+      <div class="host-row"><b>orb-console</b><span>v3.1.0 · 全量</span><span class="host-tag">成功</span></div>
+    </section>
+
+    <div class="host-note">提示：点击右下角蓝色按钮可以就地提问；面板右上角的展开按钮会打开完整答疑页面。</div>
+  </main>
+
+  <div class="orb-back" id="orbBack"></div>
+
+  <aside class="orb-panel" id="orbPanel" aria-hidden="true">
+    <div class="orb-head">
+      <span class="orb-head-dot">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 5.5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H12l-4 3.5v-3.5H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z" />
+          <path d="M8 10h8M8 13h5" />
+        </svg>
+      </span>
+      <div>
+        <div class="orb-head-t">研发答疑</div>
+        <div class="orb-head-s">Nimbus · 演示租户 acme</div>
+      </div>
+      <div class="orb-head-btns">
+        <button class="orb-ico" id="orbExpand" title="展开为完整页面" aria-label="展开为完整页面">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+          </svg>
+        </button>
+        <button class="orb-ico" id="orbClose" title="关闭" aria-label="关闭">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <iframe class="orb-frame" id="orbFrame" title="研发答疑组件" loading="lazy"></iframe>
+  </aside>
+
+  <button class="orb-fab" id="orbFab" aria-label="打开研发答疑" aria-expanded="false">
+    <span class="ico-open">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M4 5.5h16a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H12l-4 3.5v-3.5H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1z" />
+        <circle cx="8.5" cy="11" r="1.1" fill="currentColor" stroke="none" />
+        <circle cx="12" cy="11" r="1.1" fill="currentColor" stroke="none" />
+        <circle cx="15.5" cy="11" r="1.1" fill="currentColor" stroke="none" />
+      </svg>
+    </span>
+    <span class="ico-close">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </span>
+  </button>
+
+  <script>
+    (function () {
+      var TENANT = 'acme';
+      var fab = document.getElementById('orbFab');
+      var panel = document.getElementById('orbPanel');
+      var frame = document.getElementById('orbFrame');
+      var back = document.getElementById('orbBack');
+      var loaded = false;
+
+      function isMobile() { return window.matchMedia('(max-width: 720px)').matches; }
+
+      function open() {
+        if (!loaded) {
+          frame.src = '/index.html?embed=1&tenant=' + encodeURIComponent(TENANT);
+          loaded = true;
+        }
+        panel.classList.add('open');
+        panel.setAttribute('aria-hidden', 'false');
+        fab.classList.add('is-open');
+        fab.setAttribute('aria-expanded', 'true');
+        if (isMobile()) back.classList.add('show');
+      }
+
+      function close() {
+        panel.classList.remove('open');
+        panel.setAttribute('aria-hidden', 'true');
+        fab.classList.remove('is-open');
+        fab.setAttribute('aria-expanded', 'false');
+        back.classList.remove('show');
+      }
+
+      fab.addEventListener('click', function () {
+        if (panel.classList.contains('open')) close(); else open();
+      });
+      document.getElementById('orbClose').addEventListener('click', close);
+      back.addEventListener('click', close);
+      document.getElementById('orbExpand').addEventListener('click', function () {
+        window.open('/index.html?tenant=' + encodeURIComponent(TENANT), '_blank', 'noopener');
+      });
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && panel.classList.contains('open')) close();
+      });
+      window.addEventListener('resize', function () {
+        if (!panel.classList.contains('open')) return;
+        if (isMobile()) back.classList.add('show'); else back.classList.remove('show');
+      });
+    })();
+  </script>
+</body>
+</html>

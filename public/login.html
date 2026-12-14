@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LinkDesk · 登录</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-card">
+      <div class="brand">
+        <div class="brand-mark">L</div>
+        <div>
+          <div class="brand-name">LinkDesk</div>
+          <div class="brand-sub">研发支持工作台</div>
+        </div>
+      </div>
+      <h1>登录</h1>
+      <p class="sub">客服工作台与多租户后台使用不同的演示身份。</p>
+
+      <div class="role-tabs">
+        <button data-role="agent" class="active">客服工作台</button>
+        <button data-role="tenantAdmin">租户管理员</button>
+        <button data-role="admin">平台后台</button>
+      </div>
+
+      <div id="agentFields">
+        <label class="field"><span>租户</span>
+          <select class="select" id="loginTenant"></select>
+        </label>
+        <label class="field"><span>客服</span>
+          <select class="select" id="loginAgent"></select>
+        </label>
+        <label class="field"><span>PIN</span>
+          <input class="input" id="loginPin" placeholder="演示 PIN，例如 1001" />
+        </label>
+      </div>
+
+      <div id="adminFields" class="hidden">
+        <label class="field"><span>平台管理员 PIN</span>
+          <input class="input" id="adminPin" placeholder="演示 PIN：9000" />
+        </label>
+        <p class="sub">租户管理员请改用「租户管理员」标签登录。</p>
+      </div>
+
+      <button class="btn primary" id="loginBtn" style="width:100%;height:40px">进入</button>
+      <div class="login-error" id="loginError"></div>
+
+      <div class="demo-hint">
+        演示账号：Acme Pay — 林小满 <b>1001</b>（租户管理员）/ 陈一鸣 <b>1002</b> / 周可 <b>1003</b><br />
+        Globex — 王芳 <b>2001</b>（租户管理员）/ 李哲 <b>2002</b>；平台管理员 PIN <b>9000</b>
+      </div>
+    </div>
+  </div>
+
+  <script src="/common.js"></script>
+  <script src="/login.js"></script>
+</body>
+</html>

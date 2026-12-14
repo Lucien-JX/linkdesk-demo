@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LinkDesk · 客服工作台</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="agent-page">
+    <div class="agent-top">
+      <div class="brand">
+        <div class="brand-mark">L</div>
+        <div>
+          <div class="brand-name">LinkDesk 工作台</div>
+          <div class="brand-sub" id="topTenant">—</div>
+        </div>
+      </div>
+      <nav class="agent-nav" aria-label="工作台导航">
+        <a class="agent-nav-link active" href="/agent.html">工作台</a>
+        <a class="agent-nav-link" href="/exception.html">异常事件</a>
+      </nav>
+      <span class="top-pill" id="topDuty"><span class="orbs sm"><i></i><i></i><i></i></span>值班加载中</span>
+      <div class="spacer"></div>
+      <label class="online-toggle"><input type="checkbox" id="onlineToggle" /> 在线接待</label>
+      <a class="top-pill" id="topAgent" href="/profile.html" title="个人设置">—</a>
+      <a class="btn sm ghost admin-link" id="adminLink" href="/admin.html" title="租户后台（需管理员 PIN）">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+        <span class="lbl">租户后台</span>
+      </a>
+      <button class="btn sm ghost" style="color:var(--muted)" id="logoutBtn">退出</button>
+    </div>
+
+    <div class="agent-main">
+      <aside class="agent-col list">
+        <div class="col-head">
+          <div class="row"><h2>会话</h2><span class="badge" id="convCount">0</span></div>
+          <div class="conv-search">
+            <input id="listSearch" placeholder="搜索访客、标签或消息" aria-label="搜索会话" />
+            <button class="btn xs" id="listSearchBtn" type="button">搜索</button>
+          </div>
+          <div class="list-filters">
+            <!-- 仅平台管理员巡视时出现：切租户＝换发一份该租户的巡视会话 -->
+            <select class="select filter-select span2" id="tenantFilter" aria-label="租户" style="display:none"></select>
+            <select class="select filter-select" id="statusFilter" aria-label="会话状态">
+              <option value="open" selected>全部进行中</option>
+              <option value="queued">留言 / 待接入</option>
+              <option value="assigned">进行中</option>
+              <option value="suspended">已挂起</option>
+              <option value="pending">待确认</option>
+              <option value="resolved">已解决</option>
+              <option value="closed">已关闭 / 已解决</option>
+              <option value="all">全部状态</option>
+            </select>
+            <select class="select filter-select" id="scopeFilter" aria-label="会话归属">
+              <option value="mine">指派给我的</option>
+              <option value="all" selected>全部会话</option>
+              <option value="involved">我参与的</option>
+            </select>
+            <select class="select filter-select span2" id="sortFilter" aria-label="排序方式">
+              <option value="default" selected>默认排序：待接入优先</option>
+              <option value="recent">按最新回复时间</option>
+              <option value="priority">按优先级</option>
+              <option value="business">按业务优先级</option>
+            </select>
+          </div>
+          <div class="more-filters">
+            <button class="btn xs ghost" id="moreFilterBtn" type="button">更多筛选</button>
+            <button class="btn xs ghost" id="resetFilterBtn" type="button">重置</button>
+          </div>
+          <div class="filter-panel" id="filterPanel" style="display:none">
+            <label class="filter-field"><span>开始</span><input type="date" id="filterFrom" /></label>
+            <label class="filter-field"><span>结束</span><input type="date" id="filterTo" /></label>
+            <label class="filter-field span2"><span>标签</span><input id="filterTag" placeholder="如：投诉、紧急" /></label>
+            <div class="filter-hint span2 muted tiny" id="filterHint"></div>
+          </div>
+        </div>
+        <div class="conv-list" id="convList">
+          <div class="conv-skel"><i></i><i></i><i></i></div>
+          <div class="conv-skel"><i></i><i></i><i></i></div>
+          <div class="conv-skel"><i></i><i></i><i></i></div>
+        </div>
+      </aside>
+
+      <main class="thread">
+        <div class="thread-head" id="threadHead" style="display:none">
+          <button class="btn sm ghost mobile-back" id="backBtn" title="返回会话列表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5 9 12l5.5 5.5"/></svg>列表</button>
+          <span class="avatar lg" id="threadAvatar" style="background:#8499a1">?</span>
+          <div class="who">
+            <div class="name" id="threadName">—</div>
+            <div class="sub" id="threadSub">—</div>
+          </div>
+          <div class="spacer"></div>
+          <div class="actions">
+            <button class="btn sm ghost mobile-info" id="infoBtn" title="会话信息">信息</button>
+            <button class="btn sm" id="claimBtn" style="display:none">接入会话</button>
+            <button class="btn sm" id="transferBtn" style="display:none">转交</button>
+            <button class="btn sm danger" id="closeBtn" style="display:none">结束会话</button>
+          </div>
+        </div>
+        <div class="thread-body" id="threadBody">
+          <div class="thread-empty">
+            <div class="empty-art">
+              <svg width="62" height="62" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20a8 8 0 0 1 8-8h24a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H28l-10 8v-8h-2a8 8 0 0 1-8-8z" />
+                <path d="M22 25h20M22 33h12" opacity=".5" />
+              </svg>
+            </div>
+            <div class="empty-title">选择左侧会话开始接待</div>
+            <div class="empty-sub">待接入会话会排在列表顶部，接入后可与访客实时对话。</div>
+          </div>
+        </div>
+        <div class="thread-state" id="threadState" style="display:none"></div>
+        <div class="thread-composer" id="composer" style="display:none">
+          <div class="canned" id="canned"></div>
+          <div class="attach-preview" id="attachPreview"></div>
+          <div class="row">
+            <button class="attach-btn" id="attachBtn" title="添加图片或附件" aria-label="添加图片或附件">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M21.4 11.05 12.2 20.25a5.5 5.5 0 0 1-7.78-7.78l8.5-8.5a3.7 3.7 0 0 1 5.23 5.23l-8.5 8.5a1.85 1.85 0 0 1-2.62-2.62l7.8-7.8" />
+              </svg>
+            </button>
+            <textarea id="replyInput" placeholder="回复访客…（Enter 发送，Shift+Enter 换行）"></textarea>
+            <button class="btn primary" id="replyBtn">发送</button>
+          </div>
+          <div class="composer-tools">
+            <button class="btn xs ghost" id="supportBtn" type="button">呼叫支援</button>
+            <button class="btn xs ghost" id="suspendBtn" type="button">挂起</button>
+            <button class="btn xs ghost" id="resolveBtn" type="button">解决</button>
+            <button class="btn xs ghost danger-text" id="invalidBtn" type="button">无效</button>
+          </div>
+          <input type="file" id="fileInput" multiple hidden accept="image/png,image/jpeg,image/webp,image/gif,application/pdf,text/plain,text/markdown,text/csv,application/json,application/zip" />
+        </div>
+      </main>
+
+      <aside class="agent-col right">
+        <button class="btn sm ghost sheet-close" id="infoClose" title="关闭">×</button>
+        <div class="right-scroll" id="rightPanel">
+          <div class="panel-section">
+            <div class="ph">访客信息</div>
+            <div class="pb" id="visitorInfo"><div class="empty">未选择会话</div></div>
+          </div>
+          <div class="panel-section">
+            <div class="ph">当前值班</div>
+            <div class="pb" id="dutyInfo"></div>
+          </div>
+          <div class="panel-section">
+            <div class="ph">研发工具 · 快捷查询</div>
+            <div class="pb">
+              <div class="lookup-box">
+                <input id="lookupInput" placeholder="工单号 / 服务名 / 知识标题" />
+                <button class="btn sm" id="lookupBtn">查</button>
+              </div>
+              <div id="lookupResult"></div>
+              <div class="mini-tool" id="toolList"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div class="sheet-backdrop" id="sheetBackdrop"></div>
+  </div>
+
+  <script src="/common.js"></script>
+  <script src="/agent.js"></script>
+</body>
+</html>

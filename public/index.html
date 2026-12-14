@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LinkDesk · 答疑助手</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="vp-body">
+  <div class="visitor-page vp-page">
+    <header class="vp-topbar">
+      <div class="vp-brand">
+        <span class="vp-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect x="3" y="3" width="26" height="22" rx="8" fill="#2f6fed" />
+            <path d="M10 25l-1 5 7-5" fill="#2f6fed" />
+            <circle cx="12" cy="13" r="1.6" fill="#fff" />
+            <circle cx="17" cy="13" r="1.6" fill="#fff" />
+            <circle cx="22" cy="13" r="1.6" fill="#fff" />
+            <path d="M23.5 5.5l1.1 2.3 2.3 1.1-2.3 1.1-1.1 2.3-1.1-2.3-2.3-1.1 2.3-1.1z" fill="#cfe0ff" />
+          </svg>
+        </span>
+        <div class="vp-brand-text">
+          <span class="vp-brand-name" id="brandName">LinkDesk 答疑助手</span>
+          <span class="vp-brand-sub" id="brandSub">研发支持 · 随时提问</span>
+        </div>
+        <span class="demo-chip">demo</span>
+      </div>
+      <div class="vp-top-actions">
+        <label class="vp-tenant-box">
+          <span class="vp-tenant-label">租户</span>
+          <div class="tenant-switch" id="tenantSwitch">
+            <select class="select vp-tenant-select" id="tenantSelect" aria-label="切换租户"></select>
+          </div>
+        </label>
+        <button class="vp-icon-btn" id="expandBtn" title="展开为完整页面" aria-label="展开为完整页面" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="vp-main">
+      <div class="vp-hero">
+        <h1 class="vp-hero-title">答疑模式</h1>
+        <p class="vp-hero-sub">随时提问，我来为你答疑</p>
+        <div class="vp-tenant-meta">
+          <span class="visitor-title" id="tenantTitle">研发助手</span>
+          <span class="vp-meta-dot">·</span>
+          <span class="visitor-sub" id="tenantSub">AI 先答，复杂问题转人工，同一会话继续沟通</span>
+        </div>
+        <div class="hero-features" id="heroFeatures"></div>
+        <div class="visitor-buttons" id="visitorButtons"></div>
+      </div>
+
+      <section class="chat-card vp-chat">
+        <div class="chat-head">
+          <div class="who">
+            <span class="avatar lg" id="headAvatar" style="background:#2f6fed">A</span>
+            <div>
+              <div class="title" id="headTitle">研发助手</div>
+              <div class="status-line"><span class="dot" id="headDot"></span><span id="headStatus">AI 在线</span></div>
+            </div>
+          </div>
+          <div class="vp-head-actions">
+            <button class="btn sm ghost" id="endBtn" style="display:none">结束会话</button>
+            <button class="btn sm ghost" id="newConvBtn" style="display:none">新会话</button>
+            <button class="btn sm primary" id="handoffBtn">转人工</button>
+          </div>
+        </div>
+
+        <div class="visitor-announcement vp-announcement" id="visitorAnnouncement" style="display:none">
+          <span class="announcement-dot"></span>
+          <span id="announcementText"></span>
+        </div>
+
+        <div class="start-panel vp-start" id="startPanel">
+          <h2>开始一段研发支持会话</h2>
+          <p class="muted small">AI 会先基于当前租户知识库回答；需要人工时，会话会带着上下文转给值班同学。</p>
+          <div class="start-row">
+            <input class="input" id="visitorName" placeholder="你的名字（可选）" maxlength="40" />
+            <button class="btn primary" id="startBtn">开始会话</button>
+          </div>
+        </div>
+
+        <div class="chat-body" id="chatBody">
+          <div class="chat-placeholder">
+            <div class="ph-badge">AI</div>
+            <div class="ph-title">先问一句，剩下的交给我</div>
+            <div class="ph-sub">知识库问答 · 工单 / 发布查询 · 值班安排。需要真人时，随时转人工。</div>
+          </div>
+        </div>
+
+        <div class="handoff-banner" id="handoffBanner" style="display:none">
+          <span id="handoffText"></span>
+          <span class="badge" id="handoffStatus"></span>
+        </div>
+
+        <div class="csat-bar" id="csatBar" style="display:none"></div>
+
+        <div class="composer vp-composer">
+          <div class="chips" id="chips"></div>
+          <div class="attach-preview" id="attachPreview"></div>
+          <div class="composer-row">
+            <button class="attach-btn" id="attachBtn" title="添加图片或附件" aria-label="添加图片或附件">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M21.4 11.05 12.2 20.25a5.5 5.5 0 0 1-7.78-7.78l8.5-8.5a3.7 3.7 0 0 1 5.23 5.23l-8.5 8.5a1.85 1.85 0 0 1-2.62-2.62l7.8-7.8" />
+              </svg>
+            </button>
+            <div class="composer-input">
+              <textarea id="input" rows="1" placeholder="问发布流程、工单进度、值班安排…"></textarea>
+            </div>
+            <button class="btn primary" id="sendBtn">发送</button>
+          </div>
+          <input type="file" id="fileInput" multiple hidden accept="image/png,image/jpeg,image/webp,image/gif,application/pdf,text/plain,text/markdown,text/csv,application/json,application/zip" />
+          <div class="composer-foot">
+            <span id="composerHint">Enter 发送 · Shift + Enter 换行</span>
+            <span id="convHint" class="mono tiny"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="vp-foot">
+      <span>Clean-room demo · 数据为演示种子，不代表任何内部系统真实数据</span>
+      <span class="vp-foot-links">
+        <a href="/widget-demo.html">嵌入式组件演示</a>
+        <a href="/agent.html">客服入口</a>
+        <a href="/admin.html">租户后台</a>
+      </span>
+    </footer>
+
+    <div class="vp-dock" aria-label="功能入口">
+      <button class="vp-dock-btn" id="historyBtn" title="历史会话">
+        <span class="vp-dock-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="8.5" /><path d="M12 7.5v4.8l3 1.8" />
+          </svg>
+        </span>
+        <span class="vp-dock-label">会话列表</span>
+      </button>
+      <button class="vp-dock-btn" id="ticketBtn" title="按关键词检索工单">
+        <span class="vp-dock-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5L21 21" />
+          </svg>
+        </span>
+        <span class="vp-dock-label">溯问参考</span>
+      </button>
+      <button class="vp-dock-btn" id="feedbackBtn" title="产品反馈">
+        <span class="vp-dock-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M5 4.5h14a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H12l-4.5 3.5v-3.5H5A1.5 1.5 0 0 1 3.5 15V6A1.5 1.5 0 0 1 5 4.5z" />
+          </svg>
+        </span>
+        <span class="vp-dock-label">产品反馈</span>
+      </button>
+    </div>
+
+    <div class="vp-drawer-back" id="historyDrawer" hidden>
+      <div class="vp-drawer" role="dialog" aria-modal="true" aria-label="历史会话">
+        <div class="vp-drawer-head">
+          <h3>历史会话</h3>
+          <button class="vp-drawer-close" data-drawer-close="historyDrawer" aria-label="关闭">×</button>
+        </div>
+        <div class="vp-drawer-body" id="historyList"></div>
+      </div>
+    </div>
+
+    <div class="vp-drawer-back" id="ticketDrawer" hidden>
+      <div class="vp-drawer" role="dialog" aria-modal="true" aria-label="溯问参考">
+        <div class="vp-drawer-head">
+          <h3>溯问参考</h3>
+          <button class="vp-drawer-close" data-drawer-close="ticketDrawer" aria-label="关闭">×</button>
+        </div>
+        <div class="vp-drawer-body">
+          <div class="vp-search">
+            <input class="input" id="ticketSearch" placeholder="按关键词检索工单，如 T-1042 / 发布 / 已解决" />
+            <button class="btn primary" id="ticketSearchBtn">检索</button>
+          </div>
+          <div id="ticketList" class="vp-ticket-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/common.js"></script>
+  <script src="/visitor.js"></script>
+</body>
+</html>

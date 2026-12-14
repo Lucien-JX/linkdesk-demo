@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LinkDesk · 异常事件</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="ops-page">
+    <div class="agent-top">
+      <div class="brand">
+        <div class="brand-mark">L</div>
+        <div>
+          <div class="brand-name">LinkDesk 工作台</div>
+          <div class="brand-sub" id="topTenant">异常事件</div>
+        </div>
+      </div>
+      <nav class="agent-nav" aria-label="工作台导航">
+        <a class="agent-nav-link" href="/agent.html">工作台</a>
+        <a class="agent-nav-link active" href="/exception.html">异常事件</a>
+      </nav>
+      <div class="spacer"></div>
+      <a class="top-pill" id="topAgent" href="/profile.html" title="个人设置">—</a>
+      <a class="btn sm ghost admin-link" href="/admin.html" title="租户后台（需管理员 PIN）">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+        <span class="lbl">租户后台</span>
+      </a>
+      <button class="btn sm ghost" style="color:var(--muted)" id="logoutBtn">退出</button>
+    </div>
+
+    <main class="ops-main">
+      <div class="ops-head">
+        <div>
+          <h1>异常事件</h1>
+          <div class="page-sub" id="pageSub">跟踪影响研发支持服务的异常，记录处理结论并生成临时协作群。</div>
+        </div>
+        <button class="btn primary" id="newIncident">新增异常事件</button>
+      </div>
+
+      <div class="ops-counts" id="counts"></div>
+
+      <div class="section-card ops-filter-card">
+        <div class="ops-filters">
+          <label class="field"><span>关键字</span><input class="input" id="fKeyword" placeholder="标题、描述、处理人或工单号" /></label>
+          <label class="field"><span>级别</span>
+            <select class="select" id="fLevel">
+              <option value="all">全部级别</option>
+              <option value="P1">P1</option>
+              <option value="P2">P2</option>
+              <option value="P3">P3</option>
+              <option value="P4">P4</option>
+            </select>
+          </label>
+          <label class="field"><span>状态</span>
+            <select class="select" id="fStatus">
+              <option value="all">全部状态</option>
+              <option value="处理中">处理中</option>
+              <option value="观察中">观察中</option>
+              <option value="已恢复">已恢复</option>
+              <option value="已关闭">已关闭</option>
+            </select>
+          </label>
+          <label class="field"><span>开始日期</span><input class="input" type="date" id="fFrom" /></label>
+          <label class="field"><span>结束日期</span><input class="input" type="date" id="fTo" /></label>
+          <div class="form-actions ops-filter-actions">
+            <button class="btn" id="resetFilter">重置</button>
+            <button class="btn primary" id="applyFilter">查询</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-card ops-table-card">
+        <div class="table-head">
+          <h3>事件列表</h3>
+          <span class="muted small" id="listMeta">加载中…</span>
+        </div>
+        <div id="incList">
+          <div class="loading-block"><span class="orbs"><i></i><i></i><i></i></span><span>加载中…</span><div class="skeleton"><i></i><i></i><i></i></div></div>
+        </div>
+        <div class="ops-pager" id="pager"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="/common.js"></script>
+  <script src="/exception.js"></script>
+</body>
+</html>

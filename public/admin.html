@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LinkDesk · 租户后台</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="admin-page">
+    <div class="admin-top">
+      <div class="brand">
+        <div class="brand-mark">L</div>
+        <div>
+          <div class="brand-name">LinkDesk 租户后台</div>
+          <div class="brand-sub">多租户数据 · 值班排班 · 知识库</div>
+        </div>
+      </div>
+      <div class="spacer"></div>
+      <select id="tenantSelect"></select>
+      <a class="btn sm ghost agent-link" id="agentLink" href="/agent.html" title="进入客服工作台（需客服账号登录）">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16"/><path d="M6.5 19.5v-9a5.5 5.5 0 0 1 11 0v9"/><path d="M12 4.5v2"/></svg>
+        <span class="lbl">客服工作台</span>
+      </a>
+      <span class="top-pill" id="adminRolePill" style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:11px;color:var(--muted)">管理员</span>
+      <button class="btn sm ghost" style="color:var(--muted)" id="logoutBtn">退出</button>
+    </div>
+
+    <div class="admin-main">
+      <nav class="admin-nav" id="nav">
+        <button class="nav-item active" data-section="overview"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg></span>概览</button>
+        <button class="nav-item" data-section="conversations"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5h16v10.5H9l-4.4 3.8V16H4z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg></span>会话记录</button>
+        <button class="nav-item" data-section="data"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16"/><path d="M7 19.5v-7M12 19.5v-11M17 19.5v-5"/></svg></span>数据报表</button>
+        <button class="nav-item" data-section="service"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="8" cy="9" r="2.4"/><circle cx="16.5" cy="9.5" r="2"/><path d="M3.8 18c.4-3 2.4-4.6 4.2-4.6s3.8 1.6 4.2 4.6M13 18c.3-2.4 1.8-3.8 3.5-3.8 1.6 0 3.1 1.4 3.4 3.8"/></svg></span>客服团队</button>
+        <button class="nav-item" data-section="duty"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="7.8"/><path d="M12 7.8v4.4l3 1.8"/></svg></span>值班与派单</button>
+        <button class="nav-item" data-section="kb"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.2h9a2.6 2.6 0 0 1 2.6 2.6V19H7.6A2.6 2.6 0 0 1 5 16.4z"/><path d="M5 16.4A2.6 2.6 0 0 1 7.6 13.8H16.6"/></svg></span>知识中心</button>
+        <button class="nav-item" data-section="config"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7.5h8M16.5 7.5H20M4 16.5h4M11.5 16.5H20"/><circle cx="14" cy="7.5" r="2.1"/><circle cx="9" cy="16.5" r="2.1"/></svg></span>租户配置</button>
+      </nav>
+
+      <div class="admin-body">
+        <div class="admin-subnav" id="subnav" hidden></div>
+        <main class="admin-content" id="content">
+          <div class="empty">加载中…</div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <script src="/common.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>

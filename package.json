@@ -1,0 +1,16 @@
+{
+  "name": "links-mimi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Clean-room reimplementation of an internal R&D support assistant: AI Q&A, human handoff, multi-tenant admin, duty scheduling.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/api.test.mjs tests/e2e.test.mjs",
+    "test:api": "node --test tests/api.test.mjs",
+    "test:e2e": "node --test tests/e2e.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
